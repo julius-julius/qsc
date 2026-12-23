@@ -1,0 +1,132 @@
+Making the CLN Arbitrary-Precision Library Thread-Safe
+------------------------------------------------------
+
+CLN (Class Library for Numbers) is an open-source C++ library that provides
+arbitrary-precision arithmetic — the kind of high-accuracy calculations needed
+in theoretical physics and mathematics. Out of the box, CLN is not designed
+for parallel computing: it was written assuming that only one processor core
+would use it at a time.
+
+To enable safe parallel execution, we modified the CLN 1.3.7 source code.
+The core of the problem lies in how CLN keeps track of its internal numerical
+objects. Each object carries a small counter that records how many parts of
+the program are currently using it. When two processor cores try to update
+this counter at the same moment without coordination, the result can be
+corrupted — a classic problem in parallel computing known as a data race.
+
+Our fix replaces these unprotected counters with atomic counters, a standard
+mechanism in modern C++ that guarantees safe simultaneous access from multiple
+cores without requiring locks or other heavy synchronization. We also added
+the necessary bookkeeping so that copying these objects between cores remains
+correct.
+
+The change touches seven source files in the library. The most important one
+defines the fundamental structure of every numerical object in CLN; the
+remaining six handle specialized hash tables and certain algebraic structures
+that also contained direct, unprotected counter operations.
+
+After the modification, the library was rebuilt, and all of its original
+test cases passed without error. An additional test using a thread-safety
+analysis tool (ThreadSanitizer) confirmed that no data races remain.
+
+The trade-off is a modest slowdown — roughly 50% — when the library is used
+on a single core, because atomic operations carry a small but unavoidable
+hardware cost. When running on multiple cores in parallel, this overhead is
+more than compensated by the speed gained from parallelisation.
+
+
+Installation Guide
+------------------
+
+The modified source code is distributed as a compressed archive:
+
+  cln-1.3.7-threadsafe.tar.gz
+
+The following steps assume a Linux system with GCC and the GMP library
+already installed. No administrator (root) privileges are required — the
+library is installed entirely within the user's home directory.
+
+Step 1 — Copy the archive to the source directory and unpack it:
+
+  mkdir -p ~/src
+  cp cln-1.3.7-threadsafe.tar.gz ~/src/
+  cd ~/src
+  tar xzf cln-1.3.7-threadsafe.tar.gz
+
+Step 2 — Configure and build the library:
+
+  cd ~/src/cln-1.3.7-threadsafe
+  ./configure --prefix=$HOME/local/cln-1.3.7-threadsafe
+  make -j4
+
+Step 3 — Run the test suite to verify the build:
+
+  make check
+
+  All tests should pass with zero errors.
+
+Step 4 — Install the library:
+
+  make install
+
+The library will be installed under:
+
+  ~/local/cln-1.3.7-threadsafe/include/   (header files)
+  ~/local/cln-1.3.7-threadsafe/lib/        (compiled library)
+
+
+Compiling Your Program Against the Thread-Safe CLN
+---------------------------------------------------
+
+We recommend compiling with jemalloc. CLN creates and destroys very large
+numbers of small numerical objects during a calculation, and the default
+system memory allocator was not designed for this kind of parallel workload.
+jemalloc is an alternative allocator that maintains separate memory pools per
+processor core, so that cores rarely have to wait for one another. The result
+is noticeably better performance in parallel runs with no change to the
+computed results.
+
+To install jemalloc:
+
+  Fedora / Red Hat / CentOS:   sudo dnf install jemalloc-devel
+  Ubuntu / Debian:              sudo apt install libjemalloc-dev
+  macOS:                        please ask Claude or visit
+                                https://github.com/jemalloc/jemalloc
+
+Compilation command:
+
+  g++ -std=c++11 -fopenmp -O3 \
+      -I$HOME/local/cln-1.3.7-threadsafe/include \
+      -L$HOME/local/cln-1.3.7-threadsafe/lib \
+      -Wl,-rpath,$HOME/local/cln-1.3.7-threadsafe/lib \
+      -o your_program your_program.cpp \
+      -lcln -lgmp -ljemalloc
+
+If jemalloc is not available, omit -ljemalloc from the command above.
+
+What these flags mean:
+
+  -std=c++11   : enables the C++11 standard required for atomic operations
+  -fopenmp     : enables OpenMP multi-threading support
+  -O3          : applies aggressive compiler optimisations
+  -I ...       : tells the compiler where to find the CLN header files
+  -L ...       : tells the linker where to find the compiled library
+  -Wl,-rpath   : ensures the correct library version is loaded at runtime
+  -lcln -lgmp  : links against CLN and the GMP arithmetic library
+  -ljemalloc   : links against jemalloc, replacing the default memory allocator
+
+To control the number of parallel threads at runtime, set the environment
+variable OMP_NUM_THREADS before running your program:
+
+  OMP_NUM_THREADS=4 ./your_program
+
+
+Remark on Thread-Safety Coverage:
+ The thread-safe CLN library presented here has been tested exclusively 
+with our own numerical codes. While no data races were detected in those tests, a 
+comprehensive guarantee of thread-safety across all possible use cases would require 
+extensive testing with a much wider variety of program structures, data types, and 
+access patterns — testing that was beyond the scope of this work. We therefore neither 
+claim nor exclude full thread-safety in all conceivable usage scenarios. Users applying 
+this library in contexts significantly different from ours are advised to perform their 
+own validation.
