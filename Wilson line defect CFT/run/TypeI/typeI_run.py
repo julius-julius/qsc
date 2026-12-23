@@ -3,7 +3,7 @@
 # The driver of a numerical run: it follows one state of Type I in the coupling g.
 #
 # Paper: A. Hegedus, J. Julius, N. S. Sokolova,
-#   "Quantum Spectral Curve for Wilson Line Defect CFT in N=4 Super-Yang-Mills",
+#   "Quantum Spectral Curve for Generic States of the Wilson Line Defect CFT in N=4 Super-Yang-Mills",
 #   arXiv:2612.37661.
 # See run/README.md for use.
 """typeI_run.py -- the driver of a numerical run: one state of Type I, followed from weak coupling to --gmax.

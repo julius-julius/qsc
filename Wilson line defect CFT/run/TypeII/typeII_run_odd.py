@@ -5,7 +5,7 @@
 # square brackets; they label the rule of the driver that wrote the line.
 #
 # Paper: A. Hegedus, J. Julius, N. S. Sokolova,
-#   "Quantum Spectral Curve for Wilson Line Defect CFT in N=4 Super-Yang-Mills",
+#   "Quantum Spectral Curve for Generic States of the Wilson Line Defect CFT in N=4 Super-Yang-Mills",
 #   arXiv:2612.37661.
 # See run/README.md for use.
 """typeII_run_odd -- compute a doublet of Type II whose perturbative series contains odd powers of the coupling g.

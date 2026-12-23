@@ -4,7 +4,7 @@
 // Wilson line defect CFT in planar N = 4 super-Yang-Mills theory.
 //
 // Paper: A. Hegedus, J. Julius, N. S. Sokolova,
-//   "Quantum Spectral Curve for Wilson Line Defect CFT in N=4 Super-Yang-Mills",
+//   "Quantum Spectral Curve for Generic States of the Wilson Line Defect CFT in N=4 Super-Yang-Mills",
 //   arXiv:2612.37661.
 // See README.md for installation and use.
 //

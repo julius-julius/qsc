@@ -3,7 +3,7 @@
 # The checks of the slurm job of a Type II run before the driver starts, sourced by the job script.
 #
 # Paper: A. Hegedus, J. Julius, N. S. Sokolova,
-#   "Quantum Spectral Curve for Wilson Line Defect CFT in N=4 Super-Yang-Mills",
+#   "Quantum Spectral Curve for Generic States of the Wilson Line Defect CFT in N=4 Super-Yang-Mills",
 #   arXiv:2612.37661.
 # See run/README.md for use.
 #

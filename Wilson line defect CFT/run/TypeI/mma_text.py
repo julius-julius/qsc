@@ -3,7 +3,7 @@
 # A reader of Mathematica text files (Save, InputForm) that uses the Python standard library only.
 #
 # Paper: A. Hegedus, J. Julius, N. S. Sokolova,
-#   "Quantum Spectral Curve for Wilson Line Defect CFT in N=4 Super-Yang-Mills",
+#   "Quantum Spectral Curve for Generic States of the Wilson Line Defect CFT in N=4 Super-Yang-Mills",
 #   arXiv:2612.37661.
 # See run/README.md for use.
 """mma_text.py -- read and write numbers and expressions in the text syntax of Mathematica.

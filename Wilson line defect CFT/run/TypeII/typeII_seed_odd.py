@@ -4,7 +4,7 @@
 # the coupling g: the module typeII_seed.py, extended to such a series.
 #
 # Paper: A. Hegedus, J. Julius, N. S. Sokolova,
-#   "Quantum Spectral Curve for Wilson Line Defect CFT in N=4 Super-Yang-Mills",
+#   "Quantum Spectral Curve for Generic States of the Wilson Line Defect CFT in N=4 Super-Yang-Mills",
 #   arXiv:2612.37661.
 # See run/README.md for use.
 """typeII_seed_odd -- typeII_seed, extended to a perturbative series in all powers of g, the odd ones included.

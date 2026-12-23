@@ -4,7 +4,7 @@
 # numbers that the program TypeII_core.cpp reads and prints.
 #
 # Paper: A. Hegedus, J. Julius, N. S. Sokolova,
-#   "Quantum Spectral Curve for Wilson Line Defect CFT in N=4 Super-Yang-Mills",
+#   "Quantum Spectral Curve for Generic States of the Wilson Line Defect CFT in N=4 Super-Yang-Mills",
 #   arXiv:2612.37661.
 # See run/README.md for use.
 """typeII_layout -- the stored vector of a Type II solution and its conversion to and from the numbers of the program.

@@ -4,7 +4,7 @@
 # before the call, the reader of the output, and the record of the result.
 #
 # Paper: A. Hegedus, J. Julius, N. S. Sokolova,
-#   "Quantum Spectral Curve for Wilson Line Defect CFT in N=4 Super-Yang-Mills",
+#   "Quantum Spectral Curve for Generic States of the Wilson Line Defect CFT in N=4 Super-Yang-Mills",
 #   arXiv:2612.37661.
 # See run/README.md for use.
 """typeII_point -- one call of the Type II program ("the engine" in the messages) at one coupling, and its record.
